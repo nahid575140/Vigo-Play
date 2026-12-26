@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vigo Play - Social World</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#f7f8fc;
+ color:#17172b;
+ padding-bottom:78px;
+}
+:root{
+ --purple:#713cff;
+ --pink:#ed36a8;
+ --blue:#3979ff;
+ --light:#f0eaff;
+}
+header{
+ height:68px;
+ background:#fff;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 16px;
+ position:sticky;top:0;z-index:10;
+ box-shadow:0 2px 15px #2020400c;
+}
+.logo{
+ display:flex;align-items:center;
+ gap:9px;font-size:24px;font-weight:900;
+}
+.logo-icon{
+ width:38px;height:38px;border-radius:13px;
+ display:grid;place-items:center;color:white;
+ background:linear-gradient(135deg,#713cff,#ed36a8,#ff8248);
+ font-size:23px;
+}
+.logo span{color:var(--purple)}
+.header-icons{display:flex;gap:12px}
+.icon-btn{
+ border:0;background:#f4f2ff;
+ width:40px;height:40px;border-radius:50%;
+ font-size:19px;cursor:pointer;
+}
+.container{max-width:650px;margin:auto;padding:14px}
+.search{
+ background:white;border-radius:15px;
+ padding:14px;margin-bottom:16px;
+ display:flex;gap:10px;
+ box-shadow:0 3px 15px #00000008;
+}
+.search input{
+ border:0;outline:0;flex:1;font-size:14px;
+}
+.stories{
+ display:flex;gap:15px;overflow-x:auto;
+ padding:10px 0 18px;
+}
+.story{text-align:center;min-width:60px;font-size:11px}
+.story img{
+ width:57px;height:57px;border-radius:50%;
+ object-fit:cover;padding:3px;
+ border:3px solid #a14cff;
+}
+.story p{margin-top:6px}
+.card{
+ background:#fff;border-radius:19px;
+ margin-bottom:17px;overflow:hidden;
+ box-shadow:0 4px 20px #00000009;
+}
+.post-head{
+ display:flex;align-items:center;
+ padding:14px;gap:10px;
+}
+.avatar{
+ width:43px;height:43px;
+ border-radius:50%;object-fit:cover;
+}
+.user-info{flex:1}
+.user-info b{font-size:14px}
+.user-info p{font-size:11px;color:#888;margin-top:4px}
+.more{border:0;background:none;font-size:22px}
+.post-text{padding:0 14px 12px;font-size:14px;line-height:1.6}
+.post-image{
+ width:100%;max-height:430px;object-fit:cover;
+ display:block;
+}
+.post-actions{
+ display:flex;justify-content:space-around;
+ padding:13px 5px;border-top:1px solid #f2f2f2;
+}
+.action{
+ background:none;border:0;
+ font-size:13px;color:#555;cursor:pointer;
+}
+.action.active{color:#e83b83}
+.section-title{
+ font-size:19px;font-weight:800;margin:14px 0;
+}
+.chips{display:flex;gap:9px;overflow-x:auto;margin-bottom:15px}
+.chip{
+ border:0;border-radius:20px;padding:9px 16px;
+ background:white;white-space:nowrap;
+}
+.chip.selected{background:var(--purple);color:white}
+.video-thumb{
+ width:100%;height:210px;object-fit:cover;
+ display:block;
+}
+.bottom-nav{
+ position:fixed;bottom:0;left:0;right:0;
+ height:70px;background:#fff;
+ display:flex;justify-content:space-around;
+ align-items:center;z-index:20;
+ box-shadow:0 -4px 20px #0000000c;
+}
+.nav-btn{
+ border:0;background:none;color:#999;
+ display:flex;flex-direction:column;
+ align-items:center;gap:4px;font-size:10px;
+ cursor:pointer;
+}
+.nav-btn strong{font-size:22px}
+.nav-btn.active{color:var(--purple)}
+.create-btn{
+ width:48px;height:48px;border-radius:17px;
+ background:linear-gradient(135deg,#713cff,#e52ca9);
+ color:white;border:0;font-size:29px;
+ box-shadow:0 5px 15px #713cff55;
+}
+.page{display:none}
+.page.active{display:block}
+.shorts-card{
+ height:590px;border-radius:20px;
+ position:relative;overflow:hidden;
+ background:#17172b;margin-bottom:15px;
+}
+.shorts-card img{
+ width:100%;height:100%;object-fit:cover;
+}
+.shorts-info{
+ position:absolute;bottom:15px;left:15px;
+ color:white;right:70px;
+ text-shadow:0 1px 5px #000;
+}
+.shorts-side{
+ position:absolute;right:13px;bottom:65px;
+ display:flex;flex-direction:column;gap:20px;
+ color:white;text-align:center;
+}
+.shorts-side button{
+ border:0;background:#ffffff24;color:white;
+ border-radius:50%;width:43px;height:43px;
+ font-size:20px;
+}
+.profile-cover{
+ height:145px;
+ background:linear-gradient(120deg,#713cff,#ec39ae,#ff9862);
+ border-radius:18px;
+}
+.profile-details{text-align:center;padding:0 15px 20px}
+.profile-avatar{
+ width:95px;height:95px;border-radius:50%;
+ border:5px solid white;margin-top:-48px;
+ object-fit:cover;
+}
+.stats{
+ display:flex;justify-content:space-around;
+ margin:20px 0;
+}
+.stats b{font-size:19px}
+.stats small{display:block;color:#888;margin-top:5px}
+.primary{
+ background:linear-gradient(110deg,#713cff,#df36ae);
+ color:white;border:0;padding:12px 24px;
+ border-radius:12px;font-weight:bold;
+}
+.modal{
+ display:none;position:fixed;inset:0;
+ background:#0008;z-index:40;
+ align-items:center;justify-content:center;padding:15px;
+}
+.modal-box{
+ background:white;border-radius:22px;
+ padding:23px;width:100%;max-width:400px;
+}
+.modal-box input,.modal-box textarea{
+ width:100%;padding:13px;border:1px solid #ddd;
+ border-radius:10px;margin:10px 0;
+ font-family:inherit;
+}
+.modal-box textarea{height:100px}
+.modal-box button{cursor:pointer}
+.modal-actions{display:flex;gap:10px;margin-top:10px}
+.modal-actions button{flex:1}
+.empty{text-align:center;padding:55px 15px;color:#888}
+@media(min-width:700px){
+ .container{padding-top:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">
+  <div class="logo-icon">▶</div>
+  Vigo <span>Play</span>
+ </div>
+ <div class="header-icons">
+  <button class="icon-btn" onclick="alert('Search Vigo Play')">⌕</button>
+  <button class="icon-btn" onclick="alert('Notifications')">♧</button>
+  <button class="icon-btn" onclick="showPage('profile')">👤</button>
+ </div>
+</header>
+
+<main class="container">
+
+<!-- HOME -->
+<section class="page active" id="home">
+
+<div class="search">
+ 🔍 <input id="searchInput" placeholder="Search anything on Vigo Play...">
+</div>
+
+<h3 class="section-title">Stories ✨</h3>
+<div class="stories">
+ <div class="story" onclick="openCreate()">
+  <img src="https://i.pravatar.cc/100?img=12">
+  <p>＋ Your Story</p>
+ </div>
+ <div class="story"><img src="https://i.pravatar.cc/100?img=47"><p>Sarah</p></div>
+ <div class="story"><img src="https://i.pravatar.cc/100?img=11"><p>Alex</p></div>
+ <div class="story"><img src="https://i.pravatar.cc/100?img=33"><p>Emma</p></div>
+ <div class="story"><img src="https://i.pravatar.cc/100?img=68"><p>David</p></div>
+ <div class="story"><img src="https://i.pravatar.cc/100?img=15"><p>Riya</p></div>
+</div>
+
+<div class="section-title">Discover Your World 🌎</div>
+<div class="chips">
+ <button class="chip selected">For You</button>
+ <button class="chip">Technology</button>
+ <button class="chip">Gaming</button>
+ <button class="chip">Music</button>
+ <button class="chip">Education</button>
+</div>
+
+<div id="feed">
+ <article class="card">
+  <div class="post-head">
+   <img class="avatar" src="https://i.pravatar.cc/100?img=12">
+   <div class="user-info">
+    <b>Nayem Ahmed ✓</b>
+    <p>2 hours ago · 🌎 Public</p>
+   </div>
+   <button class="more">⋯</button>
+  </div>
+  <p class="post-text">Dream big, work hard and make your future beautiful. ✨💜</p>
+  <img class="post-image" src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=800">
+  <div class="post-actions">
+   <button class="action" onclick="like(this)">♡ Like</button>
+   <button class="action" onclick="alert('Comments')">▢ Comment</button>
+   <button class="action" onclick="sharePost()">↗ Share</button>
+   <button class="action" onclick="like(this)">♧ Save</button>
+  </div>
+ </article>
+
+ <article class="card">
+  <div class="post-head">
+   <img class="avatar" src="https://i.pravatar.cc/100?img=33">
+   <div class="user-info">
+    <b>Creative World ✓</b>
+    <p>5 hours ago · 🌎 Public</p>
+   </div>
+   <button class="more">⋯</button>
+  </div>
+  <p class="post-text">Explore the world. Learn something new every day! 🚀</p>
+  <img class="post-image" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800">
+  <div class="post-actions">
+   <button class="action" onclick="like(this)">♡ Like</button>
+   <button class="action" onclick="alert('Comments')">▢ Comment</button>
+   <button class="action" onclick="sharePost()">↗ Share</button>
+   <button class="action" onclick="like(this)">♧ Save</button>
+  </div>
+ </article>
+</div>
+</section>
+
+<!-- SHORTS -->
+<section class="page" id="shorts">
+ <h2 class="section-title">Vigo Shorts ⚡</h2>
+ <div class="shorts-card">
+  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800">
+  <div class="shorts-info">
+   <b>@CreativeQueen ✓</b>
+   <p>Beautiful moments of life 💜 #vigo #shorts</p>
+   <p style="margin-top:12px">♫ Original Audio</p>
+  </div>
+  <div class="shorts-side">
+   <button onclick="like(this)">♡</button><small>12.5K</small>
+   <button onclick="alert('Comments')">▢</button>
+   <button onclick="sharePost()">↗</button>
+   <button onclick="alert('More options')">⋯</button>
+  </div>
+ </div>
+ <button class="primary" onclick="openCreate()">＋ Upload Short</button>
+</section>
+
+<!-- WATCH -->
+<section class="page" id="watch">
+ <h2 class="section-title">Vigo Watch ▶</h2>
+ <div class="search">🔍 <input placeholder="Search videos..."></div>
+ <div class="chips">
+  <button class="chip selected">All</button>
+  <button class="chip">Music</button>
+  <button class="chip">Gaming</button>
+  <button class="chip">Education</button>
+ </div>
+ <article class="card">
+  <img class="video-thumb" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800">
+  <div class="post-head">
+   <img class="avatar" src="https://i.pravatar.cc/100?img=12">
+   <div class="user-info">
+    <b>Explore the Beautiful World 🌎</b>
+    <p>Travel Studio · 1.2M views</p>
+   </div>
+  </div>
+ </article>
+ <article class="card">
+  <img class="video-thumb" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800">
+  <div class="post-head">
+   <img class="avatar" src="https://i.pravatar.cc/100?img=33">
+   <div class="user-info">
+    <b>Learn New Technology 🚀</b>
+    <p>Tech World · 850K views</p>
+   </div>
+  </div>
+ </article>
+</section>
+
+<!-- EXPLORE -->
+<section class="page" id="explore">
+ <h2 class="section-title">Explore Vigo 🌟</h2>
+ <div class="search">🔍 <input placeholder="Discover people and content..."></div>
+ <h3 class="section-title">Trending Topics 🔥</h3>
+ <div class="chips">
+  <button class="chip">#Technology</button>
+  <button class="chip">#Travel</button>
+  <button class="chip">#Gaming</button>
+  <button class="chip">#Music</button>
+  <button class="chip">#Motivation</button>
+ </div>
+ <div class="card">
+  <img class="video-thumb" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800">
+  <div class="post-head">
+   <div class="user-info">
+    <b>Trending Technology 🚀</b>
+    <p>Discover what's happening around the world.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+ <div class="card">
+  <div class="profile-cover"></div>
+  <div class="profile-details">
+   <img class="profile-avatar" src="https://i.pravatar.cc/200?img=12">
+   <h2 id="profileName">Your Name</h2>
+   <p style="color:#888;margin-top:7px">@yourusername</p>
+   <p style="margin-top:12px">Welcome to my Vigo Play world 💜</p>
+   <div class="stats">
+    <div><b>0</b><small>Posts</small></div>
+    <div><b>0</b><small>Followers</small></div>
+    <div><b>0</b><small>Following</small></div>
+   </div>
+   <button class="primary" onclick="editProfile()">Edit Profile</button>
+  </div>
+ </div>
+ <h3 class="section-title">My Posts</h3>
+ <div id="myPosts" class="empty">Your posts will appear here.</div>
+</section>
+
+</main>
+
+<!-- CREATE MODAL -->
+<div class="modal" id="createModal">
+ <div class="modal-box">
+  <h2>Create on Vigo ✨</h2>
+  <p style="color:#888;margin-top:8px">Share something with the world.</p>
+  <textarea id="postText" placeholder="What's on your mind?"></textarea>
+  <input id="postImage" placeholder="Image URL (optional)">
+  <div class="modal-actions">
+   <button class="primary" onclick="publishPost()">Publish</button>
+   <button class="chip" onclick="closeCreate()">Cancel</button>
+  </div>
+ </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+ <button class="nav-btn active" onclick="showPage('home',this)">
+  <strong>⌂</strong>Home
+ </button>
+ <button class="nav-btn" onclick="showPage('shorts',this)">
+  <strong>▷</strong>Shorts
+ </button>
+ <button class="create-btn" onclick="openCreate()">＋</button>
+ <button class="nav-btn" onclick="showPage('watch',this)">
+  <strong>▶</strong>Watch
+ </button>
+ <button class="nav-btn" onclick="showPage('profile',this)">
+  <strong>◉</strong>Profile
+ </button>
+</nav>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else {
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+   if(b.textContent.toLowerCase().includes(id))b.classList.add('active');
+  });
+ }
+ window.scrollTo(0,0);
+}
+function like(btn){
+ btn.classList.toggle('active');
+ if(btn.textContent.includes('♡'))btn.textContent='♥ Liked';
+ else if(btn.textContent.includes('Like'))btn.textContent='♥ Liked';
+ else btn.textContent='♡ Like';
+}
+function sharePost(){
+ if(navigator.share){
+  navigator.share({title:'Vigo Play',text:'Check this out on Vigo Play!'});
+ }else{
+  alert('Share Vigo Play with your friends!');
+ }
+}
+function openCreate(){
+ document.getElementById('createModal').style.display='flex';
+}
+function closeCreate(){
+ document.getElementById('createModal').style.display='none';
+}
+function publishPost(){
+ let text=document.getElementById('postText').value.trim();
+ let image=document.getElementById('postImage').value.trim();
+ if(!text){alert('Write something first!');return;}
+ let post=document.createElement('article');
+ post.className='card';
+ let safeText=document.createElement('p');
+ safeText.className='post-text';
+ safeText.textContent=text;
+ post.innerHTML=`
+ <div class="post-head">
+ <img class="avatar" src="https://i.pravatar.cc/100?img=12">
+ <div class="user-info"><b>Your Name</b><p>Just now · Public</p></div>
+ </div>`;
+ post.appendChild(safeText);
+ if(image && /^https?:\/\//i.test(image)){
+  let img=document.createElement('img');
+  img.className='post-image';
+  img.src=image;
+  post.appendChild(img);
+ }
+ let actions=document.createElement('div');
+ actions.className='post-actions';
+ actions.innerHTML=`
+ <button class="action" onclick="like(this)">♡ Like</button>
+ <button class="action" onclick="alert('Comments')">▢ Comment</button>
+ <button class="action" onclick="sharePost()">↗ Share</button>`;
+ post.appendChild(actions);
+ document.getElementById('feed').prepend(post);
+ document.getElementById('postText').value='';
+ document.getElementById('postImage').value='';
+ closeCreate();
+ showPage('home');
+}
+function editProfile(){
+ let name=prompt('Enter your display name:');
+ if(name && name.trim()){
+  document.getElementById('profileName').textContent=name.trim();
+ }
+}
+document.querySelectorAll('.chip').forEach(chip=>{
+ chip.addEventListener('click',()=>{
+  chip.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));
+  chip.classList.add('selected');
+ });
+});
+document.getElementById('searchInput').addEventListener('input',function(){
+ let query=this.value.toLowerCase();
+ document.querySelectorAll('#feed .card').forEach(card=>{
+  card.style.display=card.innerText.toLowerCase().includes(query)?'':'none';
+ });
+});
+</script>
+</body>
+</html>
